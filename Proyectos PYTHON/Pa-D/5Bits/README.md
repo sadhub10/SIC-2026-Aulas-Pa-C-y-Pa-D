@@ -33,6 +33,10 @@ Antes de una salida, una turista pulsa **Explorar catálogo** en **Inicio**. En 
 
 Después de observar el tucán, abre **Mis avistamientos**, selecciona el ave, escribe la fecha y el lugar, y pulsa **Registrar avistamiento**. También puede anotar un comentario. El diario empieza vacío y se guarda en su computadora. En **Estadísticas** puede consultar tanto el total de encuentros como las especies distintas que ha visto. Si vuelve a registrar el mismo tucán, suma una observación y la colección conserva una sola especie.
 
+En **Catálogo de aves**, las opciones **Mayor índice de observación** y **Menor índice de observación** ordenan las fichas por el valor de 2020–2024. Se pueden combinar con la búsqueda y el filtro de hábitat.
+
+En **Análisis de conteos**, elige el hábitat y el rango de décadas para comparar la mediana de todas las especies con datos en cada período con la mediana de las especies presentes en toda la selección. Debajo, el resumen de 2020–2024 muestra cuántas especies del catálogo tienen datos en cada hábitat y presenta el promedio y la mediana de sus índices. El período 2020–2024 es parcial. Con **Comparar especies** puedes buscar dos aves y consultar sus valores por período en una misma gráfica.
+
 ## Herramientas y archivos
 
 | Archivo o carpeta | Función |
@@ -63,5 +67,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe main.py
 ```
+
+Después de instalar las dependencias, también puedes abrir [Iniciar Avepedia.bat](avepedia/Iniciar%20Avepedia.bat) con doble clic desde el Explorador de archivos.
 
 Los datos y los archivos multimedia ya están preparados. La instalación de dependencias y los enlaces externos requieren internet. Para conservar el diario entre sesiones, la aplicación necesita poder escribir en `avepedia/datos/avistamientos.csv`.
