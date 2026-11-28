@@ -11,7 +11,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-BASE = Path(__file__).resolve().parent
+BASE = Path(__file__).resolve().parent.parent
 MAPA = {
     'pH': ('ph', 'pH'),
     'Specific conductance': ('conductividad_uS_cm', 'µS/cm'),
@@ -196,7 +196,7 @@ def visualizar(tabla, resumen, salida):
 def ejecutar():
     inicio=time.perf_counter(); salida=BASE/'datos/procesados';salida.mkdir(parents=True,exist_ok=True)
     resultados=BASE/'resultados';(resultados/'graficos').mkdir(parents=True,exist_ok=True)
-    with zipfile.ZipFile(BASE/'datos/originales/resultphyschem.zip') as z:
+    with zipfile.ZipFile(BASE/'resultphyschem.zip') as z:
         with z.open('resultphyschem.csv') as f: original=pd.read_csv(f,low_memory=False)
     pivote=pd.read_csv(BASE/'datos/originales/tabla_calidad_agua_pivoteada.csv')
     datos=limpiar(original);tabla,detalles=construir_muestras(datos)
