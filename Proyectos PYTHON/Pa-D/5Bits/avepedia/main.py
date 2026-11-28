@@ -41,6 +41,10 @@ ORDEN_CATALOGO = 'Orden del catálogo'
 MAYOR_INDICE = 'Mayor índice de observación'
 MENOR_INDICE = 'Menor índice de observación'
 UNIDAD_INDICE = 'Individuos contados por hora de observación'
+EXPLICACION_INDICE = ('El índice divide los individuos contados entre las horas que observaron los grupos. '
+                      'Por ejemplo, 0,5 equivale a un individuo contado por cada dos horas de observación.')
+EXPLICACION_MEDIANA = ('La mediana es el valor central al ordenar los índices de menor a mayor. '
+                       'Si hay dos valores centrales, se promedian.')
 
 # Códigos de la Lista de las aves de la República de Panamá 2026 (Sociedad Audubon de Panamá)
 REGIONES_ENDEMISMO = {
@@ -230,7 +234,7 @@ def mostrar_grafica(identificador, padre):
     if datos_ave.empty:
         ctk.CTkLabel(padre, text='Sin datos del Conteo Navideño para esta especie.').pack(pady=10)
         return
-    etiquetas = [f'{int(d)}s' for d in datos_ave['Década']]
+    etiquetas = [periodo_conteo(decada) for decada in datos_ave['Década']]
     figura = Figure(figsize=(5, 2.7), dpi=95, constrained_layout=True)
     eje = figura.add_subplot(111)
     eje.plot(etiquetas, datos_ave['Individuos por hora'], marker='o', color=VERDE)
@@ -242,9 +246,9 @@ def mostrar_grafica(identificador, padre):
     canvas = FigureCanvasTkAgg(figura, master=padre)
     canvas.draw()
     canvas.get_tk_widget().pack(padx=10, pady=(10, 2), fill='x')
-    ctk.CTkLabel(padre, text='Fuente: Audubon Christmas Bird Count (1973-2024). Índice de individuos '
-                            'contados por hora de observación, no la población total.',
-                 font=('Arial', 11), text_color=SECUNDARIO, wraplength=560).pack(pady=(0, 8))
+    mostrar_contexto(padre, 'Cada punto resume los conteos de esta especie en el período. '
+                     + EXPLICACION_INDICE)
+    mostrar_contexto(padre, 'Fuente: Conteo Navideño de Aves en Panamá (1973–2024).')
 
 
 def mostrar_ficha(codigo):
@@ -359,7 +363,8 @@ def mostrar_catalogo():
             ctk.CTkLabel(tarjeta, text=detalle, height=20, text_color=SECUNDARIO).pack(anchor='w', pady=(0, 7))
             if orden != ORDEN_CATALOGO:
                 indice = ave['Individuos por hora']
-                texto_indice = 'Sin datos de conteo' if pd.isna(indice) else f'Índice: {formato_indice(indice)}'
+                texto_indice = ('Sin datos de conteo' if pd.isna(indice)
+                                else f'{formato_indice(indice)} individuos por hora')
                 ctk.CTkLabel(tarjeta, text=texto_indice, height=20, text_color=VERDE).pack(anchor='w', pady=(0, 7))
         try:
             lista._parent_canvas.yview_moveto(0)
@@ -495,7 +500,9 @@ def mostrar_estadisticas():
     eje = figura.add_subplot(111)
     eje.bar(conteos.index.tolist(), conteos.values, color=VERDE)
     eje.set_ylabel('Avistamientos')
-    eje.set_title('Avistamientos por hábitat')
+    eje.set_title('Avistamientos por hábitat de la especie')
+    mostrar_contexto(zona, 'Cada barra suma los registros de tu diario según el hábitat indicado en la ficha '
+                     'de cada especie. Si registraste la misma ave varias veces, se cuenta cada registro.')
     eje.tick_params(axis='x', rotation=20)
     canvas = FigureCanvasTkAgg(figura, master=zona)
     canvas.draw()
@@ -528,6 +535,11 @@ def comparar_decadas(habitat, decadas):
     return resumen, len(grupo_comun)
 
 
+def mostrar_contexto(padre, texto):
+    ctk.CTkLabel(padre, text=texto, text_color=SECUNDARIO, wraplength=500,
+                 justify='left').pack(anchor='w', padx=12, pady=(2, 5))
+
+
 def mostrar_tabla(padre, columnas, filas):
     tabla = ctk.CTkFrame(padre, fg_color=PAPEL)
     tabla.pack(fill='x', padx=12, pady=(4, 12))
@@ -543,15 +555,17 @@ def mostrar_tabla(padre, columnas, filas):
 def mostrar_resumen_habitats(padre):
     ctk.CTkLabel(padre, text=f'Resumen por hábitat · {periodo_conteo(ultima_decada)}',
                  font=('Georgia', 21, 'bold'), text_color=TINTA).pack(anchor='w', padx=12, pady=(16, 4))
-    ctk.CTkLabel(padre, text='Hábitat indicado en la ficha de cada especie del catálogo.',
-                 text_color=SECUNDARIO).pack(anchor='w', padx=12)
+    mostrar_contexto(padre, 'Cada barra muestra la mediana de los índices de las especies con datos '
+                     'en ese hábitat, según sus fichas del catálogo. El resumen incluye todos los hábitats.')
+    mostrar_contexto(padre, 'El promedio (o media) suma los índices de esas especies y divide el resultado '
+                     'entre la cantidad de especies con datos. ' + EXPLICACION_MEDIANA)
 
     resumen = resumen_por_habitat()
     figura = Figure(figsize=(5.7, 3), dpi=95, constrained_layout=True)
     eje = figura.add_subplot(111)
     eje.barh(resumen.index.tolist(), resumen['mediana'], color=VERDE)
     eje.invert_yaxis()
-    eje.set_xlabel(f'Mediana · {UNIDAD_INDICE}')
+    eje.set_xlabel('Mediana del índice (individuos por hora)')
     eje.grid(axis='x', alpha=0.25)
     canvas = FigureCanvasTkAgg(figura, master=padre)
     canvas.draw()
@@ -628,6 +642,8 @@ def mostrar_comparacion_especies():
 
         if not eje.lines:
             return
+        mostrar_contexto(resultados, 'Cada línea corresponde a un ave. Cada punto muestra su índice en el '
+                         'período del eje horizontal. ' + EXPLICACION_INDICE)
         eje.set_ylabel('Individuos contados por hora')
         eje.set_xlabel('Período del Conteo Navideño')
         eje.set_ylim(bottom=0)
@@ -636,8 +652,10 @@ def mostrar_comparacion_especies():
         canvas = FigureCanvasTkAgg(figura, master=resultados)
         canvas.draw()
         canvas.get_tk_widget().pack(fill='x', padx=12, pady=8)
-        ctk.CTkLabel(resultados, text='2020–2024 es un período parcial. Los guiones indican falta de datos.',
-                     text_color=SECUNDARIO, wraplength=500, justify='left').pack(anchor='w', padx=12)
+        nota = 'Un guion en la tabla indica falta de datos. Un cero es un valor registrado.'
+        if 2020 in decadas_con_datos:
+            nota += ' El período más reciente abarca de 2020 a 2024.'
+        mostrar_contexto(resultados, nota)
         filas = [(etiqueta, formato_indice(series[0].loc[decada]), formato_indice(series[1].loc[decada]))
                  for etiqueta, decada in zip(etiquetas, decadas_con_datos)]
         mostrar_tabla(resultados, ['Período', *nombres_elegidos], filas)
@@ -661,9 +679,9 @@ def mostrar_analisis_conteos():
 
     ctk.CTkLabel(zona, text='Comparación por décadas', font=('Georgia', 21, 'bold'),
                  text_color=TINTA).pack(anchor='w', padx=12, pady=(12, 4))
-    ctk.CTkLabel(zona, text='Compara la mediana de todas las especies con datos en cada período '
-                            'con la mediana del grupo que tiene datos en todos los períodos elegidos.',
-                 text_color=SECUNDARIO, wraplength=500, justify='left').pack(anchor='w', padx=12)
+    mostrar_contexto(zona, EXPLICACION_INDICE)
+    mostrar_contexto(zona, EXPLICACION_MEDIANA + ' Cada punto resume los índices de un grupo de especies '
+                     'en el período indicado.')
 
     filtros = ctk.CTkFrame(zona, fg_color=PAPEL)
     filtros.pack(fill='x', padx=12, pady=8)
@@ -701,12 +719,15 @@ def mostrar_analisis_conteos():
             ctk.CTkLabel(resultados, text='Sin datos para el hábitat y los períodos elegidos.',
                          text_color=ALERTA).pack(pady=10)
             return
-        mensaje = (f'Especies con datos en todos los períodos elegidos: {cantidad}' if cantidad
-                   else 'Ninguna especie tiene datos en todos los períodos elegidos.')
-        ctk.CTkLabel(resultados, text=mensaje, text_color=SECUNDARIO).pack(anchor='w', padx=12)
+        mostrar_contexto(resultados, 'La línea verde usa las especies con datos en cada período. '
+                         'La cantidad puede cambiar de un período a otro.')
+        if cantidad:
+            mostrar_contexto(resultados, f'La línea punteada usa las mismas {cantidad} especies en todos los '
+                             'períodos elegidos. Así puedes comparar un grupo fijo.')
+        else:
+            mostrar_contexto(resultados, 'Ninguna especie tiene datos en todos los períodos elegidos.')
         if 2020 in decadas:
-            ctk.CTkLabel(resultados, text='2020–2024 es un período parcial.',
-                         text_color=SECUNDARIO).pack(anchor='w', padx=12)
+            mostrar_contexto(resultados, 'El período de 2020 abarca cinco años (2020–2024).')
 
         figura = Figure(figsize=(5.7, 3.2), dpi=95, constrained_layout=True)
         eje = figura.add_subplot(111)
@@ -725,13 +746,11 @@ def mostrar_analisis_conteos():
         canvas.get_tk_widget().pack(fill='x', padx=12, pady=8)
         filas = [(periodo_conteo(decada), int(fila['especies']), formato_indice(fila['mediana']),
                   formato_indice(fila['mediana fija'])) for decada, fila in resumen.iterrows()]
-        mostrar_tabla(resultados, ['Período', 'Especies con datos', 'Mediana disponible', 'Mediana grupo fijo'], filas)
+        mostrar_tabla(resultados, ['Período', 'Especies con datos', 'Mediana por período', 'Mediana grupo fijo'], filas)
 
     actualizar()
     mostrar_resumen_habitats(zona)
-    ctk.CTkLabel(zona, text='Fuente: Conteo Navideño de Aves en Panamá (1973–2024). '
-                            'El índice expresa individuos contados por hora de observación de los grupos.',
-                 text_color=SECUNDARIO, wraplength=500, justify='left').pack(anchor='w', padx=12, pady=(0, 10))
+    mostrar_contexto(zona, 'Fuente: Conteo Navideño de Aves en Panamá (1973–2024).')
 
 
 def tipo_licencia(texto):
