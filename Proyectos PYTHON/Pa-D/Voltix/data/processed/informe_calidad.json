@@ -1,0 +1,124 @@
+{
+  "filas_crudas": 126480,
+  "duplicados_zona_fecha_eliminados": 0,
+  "filas_sin_fecha_eliminadas": 0,
+  "filas_procesadas": 126480,
+  "faltantes_crudos_por_columna": {
+    "fecha": 0,
+    "temperatura": 0,
+    "humedad": 0,
+    "sensacion_termica": 0,
+    "radiacion_solar": 0,
+    "viento": 0,
+    "zona": 0,
+    "latitud": 0,
+    "longitud": 0,
+    "latitud_celda": 0,
+    "longitud_celda": 0,
+    "elevacion_celda_m": 0,
+    "modelo": 0
+  },
+  "faltantes_procesados_por_columna": {
+    "fecha": 0,
+    "temperatura": 0,
+    "humedad": 0,
+    "sensacion_termica": 0,
+    "radiacion_solar": 0,
+    "viento": 0,
+    "zona": 0,
+    "latitud": 0,
+    "longitud": 0,
+    "latitud_celda": 0,
+    "longitud_celda": 0,
+    "elevacion_celda_m": 0,
+    "modelo": 0,
+    "revisar_humedad": 0,
+    "revisar_radiacion": 0,
+    "revisar_viento": 0,
+    "revisar_temperatura": 0,
+    "datos_completos": 0
+  },
+  "filas_con_variables_numericas_completas": 126480,
+  "marcas_para_revision": {
+    "revisar_humedad": 0,
+    "revisar_radiacion": 0,
+    "revisar_viento": 0,
+    "revisar_temperatura": 0
+  },
+  "minimos": {
+    "temperatura": 19.6,
+    "humedad": 24.0,
+    "sensacion_termica": 22.1,
+    "radiacion_solar": 0.0,
+    "viento": 0.0
+  },
+  "maximos": {
+    "temperatura": 38.1,
+    "humedad": 100.0,
+    "sensacion_termica": 42.1,
+    "radiacion_solar": 1031.0,
+    "viento": 38.9
+  },
+  "zonas": {
+    "Chitré": {
+      "filas": 25296,
+      "horas_esperadas": 25296,
+      "horas_ausentes": 0,
+      "primeras_horas_ausentes": [],
+      "celdas": [
+        {
+          "latitud_celda": 7.9789104,
+          "longitud_celda": -80.39282
+        }
+      ]
+    },
+    "Las Tablas": {
+      "filas": 25296,
+      "horas_esperadas": 25296,
+      "horas_ausentes": 0,
+      "primeras_horas_ausentes": [],
+      "celdas": [
+        {
+          "latitud_celda": 7.768014,
+          "longitud_celda": -80.26404
+        }
+      ]
+    },
+    "Macaracas": {
+      "filas": 25296,
+      "horas_esperadas": 25296,
+      "horas_ausentes": 0,
+      "primeras_horas_ausentes": [],
+      "celdas": [
+        {
+          "latitud_celda": 7.768014,
+          "longitud_celda": -80.57068
+        }
+      ]
+    },
+    "Ocú": {
+      "filas": 25296,
+      "horas_esperadas": 25296,
+      "horas_ausentes": 0,
+      "primeras_horas_ausentes": [],
+      "celdas": [
+        {
+          "latitud_celda": 7.908612,
+          "longitud_celda": -80.78497
+        }
+      ]
+    },
+    "Tonosí": {
+      "filas": 25296,
+      "horas_esperadas": 25296,
+      "horas_ausentes": 0,
+      "primeras_horas_ausentes": [],
+      "celdas": [
+        {
+          "latitud_celda": 7.41652,
+          "longitud_celda": -80.45801
+        }
+      ]
+    }
+  }
+}

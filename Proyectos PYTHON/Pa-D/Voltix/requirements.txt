@@ -1,0 +1,11 @@
+requests>=2.31
+pandas>=2.0
+matplotlib>=3.7
+numpy
+scipy
+folium>=0.15
+branca
+geopandas
+shapely>=2.0
+pyproj
+ipykernel
