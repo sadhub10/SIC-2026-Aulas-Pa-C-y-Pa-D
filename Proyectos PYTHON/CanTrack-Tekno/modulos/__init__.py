@@ -1,0 +1,1 @@
+"""Módulos para el análisis de canasta básica y salarios."""
