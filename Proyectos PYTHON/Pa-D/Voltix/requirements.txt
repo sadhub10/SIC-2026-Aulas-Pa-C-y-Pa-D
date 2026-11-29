@@ -1,6 +1,7 @@
 requests>=2.31
 pandas>=2.0
 matplotlib>=3.7
+seaborn
 numpy
 scipy
 folium>=0.15
