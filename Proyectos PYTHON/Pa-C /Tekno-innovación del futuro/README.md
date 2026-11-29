@@ -264,7 +264,7 @@ Relaciona el costo de la canasta básica con los ingresos de cada sector en 2025
   <img src="https://i.ibb.co/Cstq9Hr5/05-porcentaje-salario-canasta.png" alt="Porcentaje del sueldo medio destinado a la canasta" width="450">
 </p>
 
-
 ## Autores
-| [<img src="https://i.ibb.co/S4jLz6DC/fa738a5d-f3c2-4fb2-8a2c-95e4e62a4ead.png" width=115><br><sub>Solin Rodriguez</sub>](https://github.com/antony1246c) | [<img src="https://i.ibb.co/2300zxCJ/Studio-Portrait-of-a-Smiling-Woman.png" width=115><br><sub>Katherine Guevara</sub>](#) | [<img src="[https://github.com](https://i.ibb.co/0VcQQJmy/Josedebello.jpg)" width=115><br><sub>Jose De Bello</sub>](https://github.com) | [<img src="https://i.ibb.co/s98X1B5Y/Gemini-Generated-Image-hgim14hgim14hgim.jpg" width=115><br><sub>Arquimedes Moran</sub>](#) | [<img src="[https://github.com](https://i.ibb.co/DDg8J9nR/Jhan-Sanchez.jpg)" width=115><br><sub>Jhan Sanchez</sub>](#) |
+
+| [<img src="https://i.ibb.co/S4jLz6DC/fa738a5d-f3c2-4fb2-8a2c-95e4e62a4ead.png" width="115"><br><sub>Solin Rodriguez</sub>](https://github.com/antony1246c) | [<img src="https://i.ibb.co/2300zxCJ/Studio-Portrait-of-a-Smiling-Woman.png" width="115"><br><sub>Katherine Guevara</sub>](#) | [<img src="https://i.ibb.co/0VcQQJmy/Josedebello.jpg" width="115"><br><sub>Jose De Bello</sub>](https://github.com) | [<img src="https://i.ibb.co/s98X1B5Y/Gemini-Generated-Image-hgim14hgim14hgim.jpg" width="115"><br><sub>Arquimedes Moran</sub>](#) | [<img src="https://i.ibb.co/DDg8J9nR/Jhan-Sanchez.jpg" width="115"><br><sub>Jhan Sanchez</sub>](#) |
 | :---: | :---: | :---: | :---: | :---: |
