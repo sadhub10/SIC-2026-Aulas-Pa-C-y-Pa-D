@@ -1,6 +1,6 @@
 # Riesgo de golpe de calor en trabajadores al aire libre de Azuero
 
-**Equipo Voltix · Aula Pa-D · Módulo de Python · Samsung Innovation Campus 2026**
+**Equipo Voltix, aula Pa-D, módulo de Python, Samsung Innovation Campus 2026**
 
 ## Integrantes
 
@@ -87,7 +87,7 @@ Después se abre `notebooks/Proyecto_Calor_Azuero.ipynb` y se ejecutan todas las
 
 ## Cómo abrir el panel
 
-El panel interactivo "Semáforo de calor – Azuero" permite elegir zona y mes, y muestra el porcentaje de horas en peligro por hora de la jornada, el nivel de riesgo de la hora más crítica y la recomendación preventiva. Usa `data/processed/datos_clima_azuero_limpios.csv`, así que primero hay que ejecutar `limpiar_datos.py`. Desde la carpeta del proyecto:
+El panel interactivo "Semáforo de calor en Azuero" permite elegir zona y mes, y muestra el porcentaje de horas en peligro por hora de la jornada, el nivel de riesgo de la hora más crítica y la recomendación preventiva. Usa `data/processed/datos_clima_azuero_limpios.csv`, así que primero hay que ejecutar `limpiar_datos.py`. Desde la carpeta del proyecto:
 
 ```bash
 streamlit run app/app.py

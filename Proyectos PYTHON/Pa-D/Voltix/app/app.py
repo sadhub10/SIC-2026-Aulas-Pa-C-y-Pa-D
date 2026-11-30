@@ -1,4 +1,4 @@
-"""Panel interactivo: Semáforo de calor – Azuero.
+"""Panel interactivo: Semáforo de calor en Azuero.
 
 Se abre desde la raíz del proyecto con:
     streamlit run app/app.py
@@ -32,13 +32,13 @@ MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
 TODAS_ZONAS = "Todas las zonas"
 TODOS_MESES = "Todos los meses"
 
-# Colores de semáforo (fondo, texto) e ícono por nivel
+# Colores de semáforo (fondo, texto) por nivel
 SEMAFORO = {
-    "Sin riesgo":         ("#1F9D55", "#FFFFFF", "🟢"),
-    "Precaución":         ("#F2C94C", "#1F2933", "🟡"),
-    "Precaución extrema": ("#F2994A", "#1F2933", "🟠"),
-    "Peligro":            ("#D64545", "#FFFFFF", "🔴"),
-    "Peligro extremo":    ("#7A1F2B", "#FFFFFF", "🟥"),
+    "Sin riesgo":         ("#1F9D55", "#FFFFFF"),
+    "Precaución":         ("#F2C94C", "#1F2933"),
+    "Precaución extrema": ("#F2994A", "#1F2933"),
+    "Peligro":            ("#D64545", "#FFFFFF"),
+    "Peligro extremo":    ("#7A1F2B", "#FFFFFF"),
 }
 
 RECOMENDACIONES = {
@@ -121,8 +121,8 @@ def fmt_fecha(texto):
     return pd.Timestamp(texto).strftime("%d/%m/%Y")
 
 
-st.set_page_config(page_title="Semáforo de calor – Azuero", page_icon="🌡️", layout="wide")
-st.title("Semáforo de calor – Azuero")
+st.set_page_config(page_title="Semáforo de calor en Azuero", layout="wide")
+st.title("Semáforo de calor en Azuero")
 st.caption("Riesgo de calor para trabajadores al aire libre durante la jornada de 6:00 a 18:00.")
 
 jornada = cargar_datos(RUTA_LIMPIA)
@@ -143,14 +143,14 @@ pct_critico = resumen.loc[hora_critica, "porcentaje"]
 sensacion_critica = resumen.loc[hora_critica, "sensacion_media"]
 reparto = reparto_niveles(datos[datos["hora"] == hora_critica])
 nivel = nivel_semaforo(reparto)
-fondo, tinta, icono = SEMAFORO[nivel]
+fondo, tinta = SEMAFORO[nivel]
 
 # 1. Porcentaje de horas en peligro por hora del día
 izq, der = st.columns([3, 2], gap="large")
 with izq:
     st.subheader("Horas en peligro por hora del día")
-    st.caption(f"Porcentaje de horas con sensación térmica de {UMBRAL_PELIGRO} °C o más · "
-               f"{zona} · {mes}")
+    st.caption(f"Porcentaje de horas con sensación térmica de {UMBRAL_PELIGRO} °C o más. "
+               f"{zona}, {mes.lower()}.")
     grafico = resumen.reset_index()
     grafico["etiqueta_hora"] = grafico["hora"].map(lambda h: f"{h:02d}:00")
     grafico["critica"] = grafico["hora"] == hora_critica
@@ -183,8 +183,8 @@ with der:
     st.markdown(
         f"""
         <div style="background:{fondo};color:{tinta};border-radius:12px;padding:20px 24px;">
-          <div style="font-size:15px;opacity:.9;">{hora_critica:02d}:00 · {pct_critico:.1f} % de horas en peligro</div>
-          <div style="font-size:30px;font-weight:700;margin-top:4px;">{icono} {nivel}</div>
+          <div style="font-size:15px;opacity:.9;">{hora_critica:02d}:00 con {pct_critico:.1f} % de horas en peligro</div>
+          <div style="font-size:30px;font-weight:700;margin-top:4px;">{nivel}</div>
           <div style="font-size:15px;margin-top:4px;">Sensación térmica media: {sensacion_critica:.1f} °C</div>
         </div>
         """,
@@ -196,8 +196,8 @@ with der:
                    "sensación térmica media.")
     st.caption(f"Nivel del semáforo: el más alto que se alcanza en al menos el {UMBRAL_SEMAFORO} % "
                "de las horas a esa hora del día, con la escala del índice de calor del NWS "
-               "aplicada a la sensación térmica: menos de 27 °C sin riesgo · 27–32 precaución · "
-               "32–39 precaución extrema · 39–51 peligro · 52 o más peligro extremo.")
+               "aplicada a la sensación térmica: menos de 27 °C, sin riesgo; de 27 a 32, precaución; "
+               "de 32 a 39, precaución extrema; de 39 a 51, peligro; 52 o más, peligro extremo.")
 
     st.markdown("**Reparto de niveles a esa hora**")
     st.dataframe(reparto.round(1).rename("Horas (%)").rename_axis("Nivel").reset_index(),
@@ -205,7 +205,8 @@ with der:
 
     # 3. Recomendación preventiva
     st.subheader("Recomendación preventiva")
-    st.markdown("\n".join(f"- {r}" for r in RECOMENDACIONES[nivel]))
+    for recomendacion in RECOMENDACIONES[nivel]:
+        st.markdown(recomendacion)
     st.caption("Según el protocolo térmico escalonado de la propuesta del equipo "
                "(docs/Propuesta_Voltix.pdf). Los tiempos de pausa deben validarse con "
                "especialistas en salud ocupacional.")
