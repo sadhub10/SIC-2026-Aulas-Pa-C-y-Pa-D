@@ -46,7 +46,6 @@ EXPLICACION_INDICE = ('El índice divide los individuos contados entre las horas
 EXPLICACION_MEDIANA = ('La mediana es el valor central al ordenar los índices de menor a mayor. '
                        'Si hay dos valores centrales, se promedian.')
 
-# Códigos de la Lista de las aves de la República de Panamá 2026 (Sociedad Audubon de Panamá)
 REGIONES_ENDEMISMO = {
     'BC': 'tierras bajas del Caribe occidental',
     'AO': 'tierras altas del oeste (Costa Rica y Panamá)',
@@ -56,7 +55,6 @@ REGIONES_ENDEMISMO = {
 }
 NIVELES_AMENAZA = {'CR': 'en peligro crítico', 'EN': 'amenazada', 'VU': 'vulnerable', 'NT': 'casi amenazada'}
 
-# Si falta algún archivo se crea vacío, para que la aplicación abra igual.
 for archivo, columnas in [(ARCHIVO_AVES, COLUMNAS_AVES),
                           (ARCHIVO_POBLACIONES, COLUMNAS_POBLACIONES),
                           (ARCHIVO_AVISTAMIENTOS, COLUMNAS_AVISTAMIENTOS)]:
@@ -70,7 +68,6 @@ for columna in COLUMNAS_AVES:
 
 
 def sin_acentos(texto):
-    # 'Tucán' -> 'tucan', para que la búsqueda no dependa de tildes ni mayúsculas
     texto = unicodedata.normalize('NFKD', str(texto))
     return ''.join(c for c in texto if not unicodedata.combining(c)).lower()
 
@@ -81,7 +78,7 @@ conteos = poblaciones.dropna(subset=['Década', 'Individuos por hora']).merge(
     aves[['ID', 'Hábitat']], on='ID')
 decadas_con_datos = sorted(conteos['Década'].unique())
 ultima_decada = decadas_con_datos[-1] if decadas_con_datos else None
-indices_recientes = conteos.loc[conteos['Década'] == ultima_decada, ['ID', 'Individuos por hora']]
+conteos_recientes = conteos[conteos['Década'] == ultima_decada]
 avistamientos = pd.read_csv(ARCHIVO_AVISTAMIENTOS, dtype=str).fillna('')
 creditos = {}
 archivo_creditos = DATOS_MODIFICADOS / 'multimedia.csv'
@@ -89,7 +86,6 @@ if archivo_creditos.is_file():
     with archivo_creditos.open(encoding='utf-8-sig', newline='') as archivo:
         creditos = {(fila['Especie del catálogo'], fila['Archivo']): fila for fila in DictReader(archivo)}
 
-# Paleta de la guía de campo.
 BOSQUE = '#193D32'
 VERDE = '#30694D'
 PAPEL = '#F6F4EA'
@@ -112,7 +108,6 @@ contenido = ctk.CTkFrame(ventana, fg_color='transparent')
 contenido.pack(side='right', fill='both', expand=True, padx=15, pady=15)
 
 botones_menu = {}
-# Recuerda la búsqueda del catálogo para volver al mismo lugar desde una ficha
 estado_catalogo = {'texto': '', 'habitat': TODOS_LOS_HABITATS, 'orden': ORDEN_CATALOGO, 'pagina': 0}
 
 
@@ -154,7 +149,7 @@ def buscar_aves(texto, habitat):
 def ordenar_catalogo(resultado, orden):
     if orden == ORDEN_CATALOGO:
         return resultado
-    resultado = resultado.merge(indices_recientes, on='ID', how='left')
+    resultado = resultado.merge(conteos_recientes[['ID', 'Individuos por hora']], on='ID', how='left')
     return resultado.sort_values('Individuos por hora', ascending=orden == MENOR_INDICE,
                                  kind='stable', na_position='last')
 
@@ -179,7 +174,6 @@ def describir_endemismo(codigos):
 
 
 def describir_amenaza(codigos):
-    # Sin corchetes: estado en Panamá. Entre corchetes: estado mundial (UICN).
     partes = []
     for codigo in codigos.split(','):
         codigo = codigo.strip()
@@ -230,7 +224,7 @@ def reproducir_audio(ave, mensaje):
 
 
 def mostrar_grafica(identificador, padre):
-    datos_ave = poblaciones[poblaciones['ID'].astype(str) == str(identificador)].sort_values('Década')
+    datos_ave = poblaciones[poblaciones['ID'] == str(identificador)].sort_values('Década')
     if datos_ave.empty:
         ctk.CTkLabel(padre, text='Sin datos del Conteo Navideño para esta especie.').pack(pady=10)
         return
@@ -381,7 +375,6 @@ def mostrar_avistamientos():
     zona = ctk.CTkScrollableFrame(contenido, fg_color='white')
     zona.pack(fill='both', expand=True, padx=15, pady=10)
     ctk.CTkLabel(zona, text='Ave:').pack(pady=(8, 0))
-    # Con 500 especies, primero se escribe parte del nombre y la lista muestra solo las coincidencias
     busqueda = ctk.CTkEntry(zona, width=300, placeholder_text='Escribe para buscar el ave')
     busqueda.pack(pady=4)
     selector = ctk.CTkComboBox(zona, values=[], width=300, state='readonly')
@@ -602,12 +595,12 @@ def mostrar_comparacion_especies():
         figura = Figure(figsize=(5.7, 3.2), dpi=95, constrained_layout=True)
         eje = figura.add_subplot(111)
         etiquetas = [periodo_conteo(decada) for decada in decadas_con_datos]
-        series = []
+        valores_tabla = []
         for nombre, color, marcador in zip(nombres_elegidos, (VERDE, ALERTA), ('o', 's')):
             codigo = aves.loc[aves['Nombre'] == nombre, 'ID'].iloc[0]
             datos = conteos.loc[conteos['ID'] == codigo].set_index('Década')['Individuos por hora']
             indice = datos.reindex(decadas_con_datos)
-            series.append(indice)
+            valores_tabla.append(indice.map(formato_indice))
             if datos.empty:
                 ctk.CTkLabel(resultados, text=f'{nombre}: sin datos de conteo.',
                              text_color=ALERTA).pack(anchor='w', padx=12)
@@ -630,8 +623,7 @@ def mostrar_comparacion_especies():
         if 2020 in decadas_con_datos:
             nota += ' El período más reciente abarca de 2020 a 2024.'
         mostrar_contexto(resultados, nota)
-        filas = [(etiqueta, formato_indice(series[0].loc[decada]), formato_indice(series[1].loc[decada]))
-                 for etiqueta, decada in zip(etiquetas, decadas_con_datos)]
+        filas = zip(etiquetas, *valores_tabla)
         mostrar_tabla(resultados, ['Período', *nombres_elegidos], filas)
 
     if len(ejemplos) > 1:
@@ -649,8 +641,7 @@ def mostrar_analisis_conteos():
         return
 
     periodo = periodo_conteo(ultima_decada)
-    datos = conteos[conteos['Década'] == ultima_decada]
-    cobertura = datos['ID'].nunique()
+    cobertura = conteos_recientes['ID'].nunique()
     ctk.CTkLabel(zona, text=f'Conteo Navideño en Panamá · {periodo}',
                  font=('Georgia', 21, 'bold'), text_color=TINTA).pack(anchor='w', padx=12, pady=(12, 4))
     mostrar_contexto(zona, f'{cobertura} de {len(aves)} especies del catálogo tienen datos en este período. '
@@ -679,11 +670,10 @@ def mostrar_analisis_conteos():
     mostrar_ranking()
     mostrar_contexto(zona, 'La tabla muestra hasta cinco especies. Un índice de cero y la falta de datos '
                      'son casos distintos. Las especies sin datos quedan fuera del ranking.')
-    mostrar_resumen_habitats(zona, datos)
+    mostrar_resumen_habitats(zona, conteos_recientes)
 
 
 def tipo_licencia(texto):
-    # 'CC BY-NC-SA 4.0', 'CC BY-NC-2.0-DE' -> 'CC BY-NC-SA', 'CC BY-NC': agrupa sin la versión
     texto = texto.strip().upper()
     if texto.startswith('CC0'):
         return 'CC0'
@@ -726,10 +716,9 @@ def mostrar_acerca_de():
 
     titulo('Fotografías y grabaciones')
     if creditos:
-        archivos = list(creditos.values())
-        fuentes = Counter(fila['Fuente'] for fila in archivos)
-        licencias = Counter(tipo_licencia(fila['Licencia']) for fila in archivos)
-        parrafo(f'{len(archivos)} archivos de: ' + ', '.join(f'{f} ({n})' for f, n in fuentes.most_common()) + '.')
+        fuentes = Counter(fila['Fuente'] for fila in creditos.values())
+        licencias = Counter(tipo_licencia(fila['Licencia']) for fila in creditos.values())
+        parrafo(f'{len(creditos)} archivos de: ' + ', '.join(f'{f} ({n})' for f, n in fuentes.most_common()) + '.')
         parrafo('Licencias: ' + ', '.join(f'{l} ({n})' for l, n in licencias.most_common()) + '.')
     parrafo('El autor, la licencia y el enlace al original de cada fotografía y grabación aparecen '
             'en la ficha de cada ave. Se usan con fines educativos, sin fines comerciales.')
