@@ -196,11 +196,6 @@ Proyecto_IA_2030/
 │
 ├── AI_Impact_on_Jobs_2030.csv
 ├── Analisis_IA_2030.ipynb
-├── images/
-│   ├── resiliencia_humana.png
-│   ├── salario_vs_riesgo.png
-│   ├── habilidades_protectoras.png
-│   └── sectores_panama.png
 │
 └── README.md
 ```
