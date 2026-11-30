@@ -59,6 +59,7 @@ Analizar datos climáticos por hora de Azuero para identificar las condiciones d
 | ![Peligro por hora](recursos/graficas/01_peligro_por_hora.png) | ![Peligro por mes](recursos/graficas/02_peligro_por_mes.png) |
 | ![Mapa de calor mes y hora](recursos/graficas/03_mapa_calor_mes_hora.png) | ![Mapa de riesgo por zona](recursos/graficas/06_mapa_riesgo_zonas.png) |
 | ![Evolución interanual](recursos/graficas/04_evolucion_interanual.png) | ![Evolución acumulada](recursos/graficas/05_evolucion_acumulada.png) |
+| ![Radiación solar y peligro](recursos/graficas/07_radiacion_solar.png) | |
 
 La hoja de propuesta de política pública e incidencia ciudadana está en [`docs/Propuesta_Voltix.pdf`](docs/Propuesta_Voltix.pdf).
 
