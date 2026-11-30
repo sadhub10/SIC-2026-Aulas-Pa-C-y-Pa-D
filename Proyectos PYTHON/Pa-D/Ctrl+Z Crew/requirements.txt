@@ -1,1 +1,20 @@
+# ============================================
+# Samsung Innovation Campus 2026
+# Proyecto Final | Python & Data Science
+# ============================================
 
+# Requisito: Python 3.10 o superior
+
+# Procesamiento y análisis de datos
+pandas
+
+# Visualización de datos y generación de gráficos
+matplotlib
+
+# Lectura y procesamiento de archivos Excel
+openpyxl
+
+# ============================================
+# Instalación de dependencias:
+# pip install -r requirements.txt
+# ============================================
