@@ -7,9 +7,7 @@ import matplotlib.pyplot as plt
 
 RUTA = Path(__file__).resolve().parent
 
-ARCHIVO = Path(
-    r"D:\86.0.4363.23\CursoSIC_Lianeth\Dataset_SISMO_IMPACTO.csv"
-)
+ARCHIVO = RUTA / "Dataset_SISMO_IMPACTO.csv"
 
 if not ARCHIVO.exists():
     raise FileNotFoundError(f"No se encontró el dataset: {ARCHIVO}")
@@ -173,16 +171,20 @@ panel(otras[otras.subcategoria.isin(emerg)],"Indicadores de emergencia - Coclé"
 barras(otras[~otras.subcategoria.isin(emerg)&otras.unidad.eq("unidades")],
        "subcategoria","valor","Infraestructura afectada - Coclé","Instalaciones","infraestructura")
 panel(categoria("Cobertura de la evaluación"),"Cobertura provincial - Coclé","cobertura")
-# Actualización aportada por el usuario; no se suma a cortes anteriores.
-recon = pd.DataFrame({"Etapa": ["En reconstrucción", "Demolición y remoción de escombros"], "Viviendas": [87, 127]})
-recon["Porcentaje"] = recon.Viviendas / 214 * 100
-recon["Fuente"] = "Miviot / Metro Libre (actualización aportada por el usuario)"
-recon["Fecha de corte"] = "No indicada"
+# Actualización de reconstrucción; no se suma a cortes anteriores.
+recon = categoria("Reconstrucción de viviendas")[["subcategoria", "valor", "fuente", "fecha_corte"]]
+recon = recon.rename(columns={"subcategoria": "Etapa", "valor": "Viviendas",
+                              "fuente": "Fuente", "fecha_corte": "Fecha de corte"})
+total_recon = recon["Viviendas"].sum()
+recon["Porcentaje"] = recon["Viviendas"] / total_recon * 100
+recon = recon[["Etapa", "Viviendas", "Porcentaje", "Fuente", "Fecha de corte"]]
 tabla(recon.round(2), "reconstruccion_actualizada")
 fig, ax = plt.subplots(figsize=(12,6))
 b = ax.barh(recon.Etapa, recon.Viviendas, color=["#2878A0", "#D97706"])
-ax.bar_label(b, labels=[f"{v} viviendas ({p:.1f}%)" for v,p in zip(recon.Viviendas,recon.Porcentaje)], padding=5)
-ax.set(title="Reconstrucción de viviendas — Provincia de Coclé\n214 residencias intervenidas", xlabel="Viviendas", xlim=(0,190))
+ax.bar_label(b, labels=[f"{v:.0f} viviendas ({p:.1f}%)" for v,p in zip(recon.Viviendas,recon.Porcentaje)], padding=5)
+ax.set(title=f"Reconstrucción de viviendas: provincia de Coclé\n{total_recon:.0f} residencias intervenidas",
+       xlabel="Viviendas")
+ax.margins(x=.5)
 ax.grid(axis="x",alpha=.2)
 fig.text(.5,.03,"Penonomé: Chigoré (El Carmen), Pajonal (Rincón de Las Palmas) y Churuquita Grande.\nFuente: Miviot / Metro Libre. Fecha de corte no indicada.",ha="center",fontsize=9)
 fig.subplots_adjust(bottom=.22)
