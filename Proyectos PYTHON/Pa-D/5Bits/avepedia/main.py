@@ -509,30 +509,14 @@ def mostrar_estadisticas():
     canvas.get_tk_widget().pack(fill='x', padx=8, pady=12)
 
 
-def resumen_por_habitat():
-    recientes = conteos[conteos['Década'] == ultima_decada].copy()
-    recientes['Hábitat'] = recientes['Hábitat'].replace('', 'Sin clasificar')
-    return recientes.groupby('Hábitat').agg(
+def resumen_por_habitat(datos):
+    datos = datos.copy()
+    datos['Hábitat'] = datos['Hábitat'].replace('', 'Sin clasificar')
+    return datos.groupby('Hábitat').agg(
         especies=('ID', 'nunique'),
         promedio=('Individuos por hora', 'mean'),
         mediana=('Individuos por hora', 'median'),
     ).sort_values('mediana', ascending=False)
-
-
-def comparar_decadas(habitat, decadas):
-    datos = conteos[conteos['Década'].isin(decadas)]
-    if habitat != TODOS_LOS_HABITATS:
-        datos = datos[datos['Hábitat'] == habitat]
-    cobertura = datos.groupby('ID')['Década'].nunique()
-    grupo_comun = cobertura[cobertura == len(decadas)].index
-    todas = datos.groupby('Década')['Individuos por hora']
-    fijas = datos[datos['ID'].isin(grupo_comun)].groupby('Década')['Individuos por hora']
-    resumen = pd.DataFrame({
-        'especies': datos.groupby('Década')['ID'].nunique().reindex(decadas, fill_value=0),
-        'mediana': todas.median().reindex(decadas),
-        'mediana fija': fijas.median().reindex(decadas),
-    })
-    return resumen, len(grupo_comun)
 
 
 def mostrar_contexto(padre, texto):
@@ -552,27 +536,17 @@ def mostrar_tabla(padre, columnas, filas):
             ctk.CTkLabel(tabla, text=valor, text_color=TINTA).grid(row=fila, column=columna, padx=6, pady=2)
 
 
-def mostrar_resumen_habitats(padre):
-    ctk.CTkLabel(padre, text=f'Resumen por hábitat · {periodo_conteo(ultima_decada)}',
-                 font=('Georgia', 21, 'bold'), text_color=TINTA).pack(anchor='w', padx=12, pady=(16, 4))
-    mostrar_contexto(padre, 'Cada barra muestra la mediana de los índices de las especies con datos '
-                     'en ese hábitat, según sus fichas del catálogo. El resumen incluye todos los hábitats.')
-    mostrar_contexto(padre, 'El promedio (o media) suma los índices de esas especies y divide el resultado '
-                     'entre la cantidad de especies con datos. ' + EXPLICACION_MEDIANA)
-
-    resumen = resumen_por_habitat()
-    figura = Figure(figsize=(5.7, 3), dpi=95, constrained_layout=True)
-    eje = figura.add_subplot(111)
-    eje.barh(resumen.index.tolist(), resumen['mediana'], color=VERDE)
-    eje.invert_yaxis()
-    eje.set_xlabel('Mediana del índice (individuos por hora)')
-    eje.grid(axis='x', alpha=0.25)
-    canvas = FigureCanvasTkAgg(figura, master=padre)
-    canvas.draw()
-    canvas.get_tk_widget().pack(fill='x', padx=12, pady=8)
+def mostrar_resumen_habitats(padre, datos):
+    ctk.CTkLabel(padre, text='¿Cuál es el índice típico por hábitat?',
+                 font=('Georgia', 21, 'bold'), text_color=TINTA).pack(anchor='w', padx=12, pady=(12, 4))
+    mostrar_contexto(padre, 'La tabla agrupa las especies por el hábitat de su ficha. El promedio y la mediana '
+                     'usan un índice por especie con datos.')
+    tabla = resumen_por_habitat(datos)
     filas = [(habitat, int(fila['especies']), formato_indice(fila['promedio']), formato_indice(fila['mediana']))
-             for habitat, fila in resumen.iterrows()]
+             for habitat, fila in tabla.iterrows()]
     mostrar_tabla(padre, ['Hábitat', 'Especies con datos', 'Promedio', 'Mediana'], filas)
+    mostrar_contexto(padre, 'El promedio o media es la suma de los índices dividida entre la cantidad '
+                     'de especies. ' + EXPLICACION_MEDIANA)
 
 
 def elegir_especie(padre, titulo, inicial):
@@ -670,87 +644,42 @@ def mostrar_analisis_conteos():
     zona = ctk.CTkScrollableFrame(contenido, fg_color='white')
     zona.pack(fill='both', expand=True, padx=15, pady=10)
 
-    if not decadas_con_datos:
-        ctk.CTkLabel(zona, text='El catálogo aún no tiene datos de conteo.').pack(pady=12)
+    if ultima_decada is None:
+        mostrar_contexto(zona, 'El catálogo aún no tiene datos de conteo.')
         return
 
+    periodo = periodo_conteo(ultima_decada)
+    datos = conteos[conteos['Década'] == ultima_decada]
+    cobertura = datos['ID'].nunique()
+    ctk.CTkLabel(zona, text=f'Conteo Navideño en Panamá · {periodo}',
+                 font=('Georgia', 21, 'bold'), text_color=TINTA).pack(anchor='w', padx=12, pady=(12, 4))
+    mostrar_contexto(zona, f'{cobertura} de {len(aves)} especies del catálogo tienen datos en este período. '
+                     + EXPLICACION_INDICE)
     boton(zona, 'Comparar especies', mostrar_comparacion_especies, ancho=158).pack(
-        anchor='w', padx=12, pady=(12, 0))
+        anchor='w', padx=12, pady=(4, 10))
 
-    ctk.CTkLabel(zona, text='Comparación por décadas', font=('Georgia', 21, 'bold'),
-                 text_color=TINTA).pack(anchor='w', padx=12, pady=(12, 4))
-    mostrar_contexto(zona, EXPLICACION_INDICE)
-    mostrar_contexto(zona, EXPLICACION_MEDIANA + ' Cada punto resume los índices de un grupo de especies '
-                     'en el período indicado.')
-
-    filtros = ctk.CTkFrame(zona, fg_color=PAPEL)
-    filtros.pack(fill='x', padx=12, pady=8)
-    periodos = {periodo_conteo(decada): decada for decada in decadas_con_datos}
-    etiquetas = list(periodos)
-    ctk.CTkLabel(filtros, text='Hábitat').grid(row=0, column=0, padx=8, sticky='w')
-    ctk.CTkLabel(filtros, text='Desde').grid(row=0, column=1, padx=8, sticky='w')
-    ctk.CTkLabel(filtros, text='Hasta').grid(row=0, column=2, padx=8, sticky='w')
-    habitat = ctk.CTkComboBox(filtros, values=lista_habitats(), width=180, state='readonly',
-                              command=lambda _: actualizar())
-    desde = ctk.CTkComboBox(filtros, values=etiquetas, width=105, state='readonly',
-                            command=lambda _: actualizar())
-    hasta = ctk.CTkComboBox(filtros, values=etiquetas, width=105, state='readonly',
-                            command=lambda _: actualizar())
-    habitat.set(TODOS_LOS_HABITATS)
-    desde.set(etiquetas[0])
-    hasta.set(etiquetas[-1])
-    for columna, selector in enumerate((habitat, desde, hasta)):
-        selector.grid(row=1, column=columna, padx=8, pady=(0, 8), sticky='w')
-
+    ctk.CTkLabel(zona, text='¿Qué aves destacan en el conteo?',
+                 font=('Georgia', 21, 'bold'), text_color=TINTA).pack(anchor='w', padx=12)
+    control = ctk.CTkComboBox(zona, values=['Índices más altos', 'Índices más bajos'], width=180,
+                              state='readonly', command=lambda _: mostrar_ranking())
+    control.set('Índices más altos')
+    control.pack(anchor='w', padx=12, pady=6)
     resultados = ctk.CTkFrame(zona, fg_color='transparent')
     resultados.pack(fill='x')
 
-    def actualizar():
+    def mostrar_ranking():
         for elemento in resultados.winfo_children():
             elemento.destroy()
-        inicio, fin = periodos[desde.get()], periodos[hasta.get()]
-        if inicio > fin:
-            ctk.CTkLabel(resultados, text='El período «Desde» debe ser anterior o igual a «Hasta».',
-                         text_color=ALERTA).pack(pady=10)
-            return
-        decadas = [decada for decada in decadas_con_datos if inicio <= decada <= fin]
-        resumen, cantidad = comparar_decadas(habitat.get(), decadas)
-        if not resumen['especies'].any():
-            ctk.CTkLabel(resultados, text='Sin datos para el hábitat y los períodos elegidos.',
-                         text_color=ALERTA).pack(pady=10)
-            return
-        mostrar_contexto(resultados, 'La línea verde usa las especies con datos en cada período. '
-                         'La cantidad puede cambiar de un período a otro.')
-        if cantidad:
-            mostrar_contexto(resultados, f'La línea punteada usa las mismas {cantidad} especies en todos los '
-                             'períodos elegidos. Así puedes comparar un grupo fijo.')
-        else:
-            mostrar_contexto(resultados, 'Ninguna especie tiene datos en todos los períodos elegidos.')
-        if 2020 in decadas:
-            mostrar_contexto(resultados, 'El período de 2020 abarca cinco años (2020–2024).')
+        ordenados = ordenar_catalogo(aves, MENOR_INDICE if control.get() == 'Índices más bajos' else MAYOR_INDICE)
+        ranking = ordenados.dropna(subset=['Individuos por hora']).head(5)
+        filas = [(ave['Nombre'], ave['Hábitat'] or 'Sin clasificar', formato_indice(ave['Individuos por hora']))
+                 for _, ave in ranking.iterrows()]
+        mostrar_tabla(resultados, ['Especie', 'Hábitat', 'Individuos por hora'], filas)
 
-        figura = Figure(figsize=(5.7, 3.2), dpi=95, constrained_layout=True)
-        eje = figura.add_subplot(111)
-        x = [periodo_conteo(decada) for decada in decadas]
-        eje.plot(x, resumen['mediana'], marker='o', color=VERDE, label='Disponibles por período')
-        if cantidad:
-            eje.plot(x, resumen['mediana fija'], marker='x', linestyle='--', color=ALERTA,
-                     label='Mismas especies')
-        eje.set_ylabel('Mediana de individuos por hora')
-        eje.set_xlabel('Período del Conteo Navideño')
-        eje.set_ylim(bottom=0)
-        eje.grid(alpha=0.25)
-        eje.legend()
-        canvas = FigureCanvasTkAgg(figura, master=resultados)
-        canvas.draw()
-        canvas.get_tk_widget().pack(fill='x', padx=12, pady=8)
-        filas = [(periodo_conteo(decada), int(fila['especies']), formato_indice(fila['mediana']),
-                  formato_indice(fila['mediana fija'])) for decada, fila in resumen.iterrows()]
-        mostrar_tabla(resultados, ['Período', 'Especies con datos', 'Mediana por período', 'Mediana grupo fijo'], filas)
-
-    actualizar()
-    mostrar_resumen_habitats(zona)
-    mostrar_contexto(zona, 'Fuente: Conteo Navideño de Aves en Panamá (1973–2024).')
+    mostrar_ranking()
+    mostrar_contexto(zona, 'La tabla muestra hasta cinco especies. Un índice de cero y la falta de datos '
+                     'son casos distintos. Las especies sin datos quedan fuera del ranking.')
+    mostrar_resumen_habitats(zona, datos)
 
 
 def tipo_licencia(texto):

@@ -35,7 +35,7 @@ Después de observar el tucán, abre **Mis avistamientos**, selecciona el ave, e
 
 En **Catálogo de aves**, las opciones **Mayor índice de observación** y **Menor índice de observación** ordenan las fichas por el valor de 2020–2024. Se pueden combinar con la búsqueda y el filtro de hábitat.
 
-En **Análisis de conteos**, elige el hábitat y el rango de décadas para comparar la mediana de todas las especies con datos en cada período con la mediana de las especies presentes en toda la selección. Debajo, el resumen de 2020–2024 muestra cuántas especies del catálogo tienen datos en cada hábitat y presenta el promedio y la mediana de sus índices. El período 2020–2024 es parcial. Con **Comparar especies** puedes buscar dos aves y consultar sus valores por período en una misma gráfica.
+**Análisis de conteos.** Muestra cinco especies con los índices más altos o más bajos del período 2020–2024. La tabla por hábitat reúne la cantidad de especies con datos, su promedio y su mediana. Con **Comparar especies** puedes ver los índices de dos aves por período en la misma gráfica.
 
 ## Herramientas y archivos
 
