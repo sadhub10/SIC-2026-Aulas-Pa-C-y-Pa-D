@@ -186,11 +186,11 @@ ax.set(title=f"Reconstrucción de viviendas: provincia de Coclé\n{total_recon:.
        xlabel="Viviendas")
 ax.margins(x=.5)
 ax.grid(axis="x",alpha=.2)
-fig.text(.5,.03,"Penonomé: Chigoré (El Carmen), Pajonal (Rincón de Las Palmas) y Churuquita Grande.\nFuente: Miviot / Metro Libre. Fecha de corte no indicada.",ha="center",fontsize=9)
+fig.text(.5,.03,"Fuente: Miviot (24 de noviembre de 2026), recogido por Metro Libre y La República.\nLas 127 viviendas en demolición y remoción de escombros son parte del total de 214; los distritos con obra son Penonomé, Natá, La Pintada, Aguadulce y Olá.",ha="center",fontsize=9)
 fig.subplots_adjust(bottom=.22)
 registrar(fig,"15_reconstruccion_actualizada")
 barras(categoria("Salud mental complementaria"),"desagregacion","valor",
-       "Atención psicológica - Antón y Aguadulce","Personas","salud_mental")
+       "Atenciones de salud registradas - Coclé","Atenciones","salud_mental")
 
 # 4. viviendas
 a=ipm.merge(ed,on="Corregimiento",how="outer",validate="one_to_one",indicator=True)
