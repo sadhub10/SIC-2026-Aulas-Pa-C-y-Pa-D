@@ -85,6 +85,16 @@ python limpiar_datos.py         # genera data/processed/ (CSV limpio + informe d
 
 Después se abre `notebooks/Proyecto_Calor_Azuero.ipynb` y se ejecutan todas las celdas. El periodo está fijado en `config/settings.py`, así que cualquiera obtiene las mismas cifras.
 
+## Cómo abrir el panel
+
+El panel interactivo "Semáforo de calor – Azuero" permite elegir zona y mes, y muestra el porcentaje de horas en peligro por hora de la jornada, el nivel de riesgo de la hora más crítica y la recomendación preventiva. Usa `data/processed/datos_clima_azuero_limpios.csv`, así que primero hay que ejecutar `limpiar_datos.py`. Desde la carpeta del proyecto:
+
+```bash
+streamlit run app/app.py
+```
+
+Se abre en el navegador en `http://localhost:8501`.
+
 ## Estructura
 
 - `config/settings.py`: rutas, columnas, zonas, periodo y parámetros de la API.
