@@ -190,6 +190,7 @@ with der:
         """,
         unsafe_allow_html=True,
     )
+    st.markdown("**Nivel alcanzado en al menos 1 de cada 10 días a esa hora.**")
     if not hay_peligro:
         st.caption("No hubo horas en peligro con este filtro; se muestra la hora con mayor "
                    "sensación térmica media.")
