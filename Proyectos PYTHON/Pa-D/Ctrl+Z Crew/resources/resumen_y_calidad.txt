@@ -1,0 +1,14 @@
+ENCUESTA SAMSUNG INNOVATION CAMPUS 2026
+Análisis exploratorio descriptivo. No implica causalidad ni representatividad nacional.
+Fuente: /mnt/data/SIC_2026_Analisis_Python/analisis_cruces_SIC_2026.xlsx
+Total de respuestas: 70
+Barreras informativas financieras: 30/70
+Afectación académica frecuente/siempre: 32/70
+Traslado de una hora o más: 20/70
+Inconsistencias en preguntas condicionadas de discapacidad: 12
+Nota: los estudiantes a distancia se excluyen del orden de duraciones de transporte.
+Nota: los cruces reflejan asociaciones descriptivas, no efectos causales.
+Nota: las preguntas de discapacidad son sensibles y las respuestas inconsistentes se conservan marcadas.
+
+ALERTAS DE CALIDAD:
+Sin alertas adicionales.
