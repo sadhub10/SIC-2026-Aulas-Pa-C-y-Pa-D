@@ -1,0 +1,31 @@
+# Recursos del proyecto
+
+Esta carpeta contiene los datos utilizados y los resultados generados durante el análisis de la encuesta del proyecto Samsung Innovation Campus 2026 — Ctrl+Z Crew.
+
+## Conjunto de datos
+
+| Archivo | Descripción |
+|---|---|
+| `analisis_cruces_SIC_2026.xlsx` | Base de datos utilizada para el análisis. |
+| `dataset_preparado.csv` | Conjunto de datos procesado y estructurado. |
+| `calidad_datos.csv` | Evaluación de la calidad de los datos. |
+
+## Análisis estadístico
+
+| Archivo | Descripción |
+|---|---|
+| `cruce_habitos_rendimiento.csv` | Relación entre hábitos y rendimiento académico. |
+| `cruce_situacion_finanzas.csv` | Barreras financieras según la situación del estudiante. |
+| `cruce_trabajo_finanzas.csv` | Comparación entre estudiantes que trabajan y quienes solo estudian. |
+| `cruce_transporte_habitos.csv` | Relación entre transporte y hábitos personales. |
+| `frecuencia_ahorro.csv` | Distribución de la capacidad de ahorro. |
+| `frecuencia_habitos.csv` | Frecuencia de los hábitos más difíciles de mantener. |
+| `frecuencia_obstaculos.csv` | Principales obstáculos financieros. |
+| `interseccion_problemas.csv` | Identificación de problemáticas simultáneas. |
+
+## Visualizaciones
+
+- `01_obstaculos_financieros.png` — Obstáculos para ahorrar e invertir.
+- `02_habitos_dificiles.png` — Hábitos más difíciles de mantener.
+- `03_trabajo_vs_estudio.png` — Comparación de indicadores según la situación laboral.
+- `04_transporte_y_habitos.png` — Afectación académica según el
