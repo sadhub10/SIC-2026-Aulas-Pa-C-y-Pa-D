@@ -1,8 +1,8 @@
-# 🌎 ExoTierra y — ¿Qué tan similares son los exoplanetas a la Tierra?
+# 🌎 ExoTierra — Acercamos el Universo a Todos
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Proyecto-Análisis%20de%20datos-blue?style=for-the-badge](https://img.shields.io/badge/Proyecto-Análisis%20de%20datos-blue?style=for-the-badge)" alt="Proyecto de análisis de datos">   \<img src="[https://img.shields.io/badge/Estado-En%20desarrollo-yellow?style=for-the-badge](https://img.shields.io/badge/Estado-En%20desarrollo-yellow?style=for-the-badge)" alt="En desarrollo">   \<img src="[https://img.shields.io/badge/Área-Astronomía-purple?style=for-the-badge](https://img.shields.io/badge/Área-Astronomía-purple?style=for-the-badge)" alt="Astronomía"> \</p>
+<p align="center">  <img src="[https://img.shields.io/badge/Proyecto-Análisis%20de%20datos-blue?style=for-the-badge](https://img.shields.io/badge/Proyecto-Análisis%20de%20datos-blue?style=for-the-badge)" alt="Proyecto de análisis de datos">  <img src="[https://img.shields.io/badge/Estado-En%20desarrollo-yellow?style=for-the-badge](https://img.shields.io/badge/Estado-En%20desarrollo-yellow?style=for-the-badge)" alt="En desarrollo"><img src="[https://img.shields.io/badge/Área-Astronomía-purple?style=for-the-badge](https://img.shields.io/badge/Área-Astronomía-purple?style=for-the-badge)" alt="Astronomía"> \</p>
 
-\<p align="center">   \<b>Un proyecto de análisis de datos enfocado en identificar y clasificar exoplanetas según su similitud con la Tierra.\</b> \</p>
+<p align="center">  <b>Un proyecto de análisis de datos enfocado en identificar y clasificar exoplanetas según su similitud con la Tierra.</b> </p>
 
 ---
 
@@ -10,26 +10,22 @@
 
 | Detalle               | Información                |
 | --------------------- | -------------------------- |
-| **Proyecto**          | ExoSimilarity              |
-| **Grupo**             | [Nombre del grupo]         |
-| **Asignatura**        | [Nombre de la asignatura]  |
-| **Institución**       | [Nombre de la institución] |
-| **Docente**           | [Nombre del docente]       |
-| **Periodo académico** | [Periodo / Año]            |
-| **Fecha de entrega**  | [DD/MM/AAAA]               |
+| **Proyecto**          | ExoTierra                  |
+| **Grupo**             | Mortal Koders              |
+| **Fecha de entrega**  | [02/12/2026]               |
+
 
 ### 👥 Integrantes
-
-- [Nombre completo del integrante 1]
-- [Nombre completo del integrante 2]
-- [Nombre completo del integrante 3]
-- [Agregar integrantes]
+- Alejandro Aristizabal
+- Jair Arrocha
+- Roger Herman
+- Kevin Pan (Lider)
 
 ---
 
 ## 🛠️ Herramientas y tecnologías
 
-\<p align="left">   \<a href="[https://www.python.org/](https://www.python.org/)">     \<img src="[https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python">   \</a>   \<a href="[https://pandas.pydata.org/](https://pandas.pydata.org/)">     \<img src="[https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white](https://img.shields.io/badge/Pandas-150458?style=for-the-badge\&logo=pandas\&logoColor=white)" alt="Pandas">   \</a>   \<a href="[https://matplotlib.org/](https://matplotlib.org/)">     \<img src="[https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge\&logo=python\&logoColor=white)" alt="Matplotlib">   \</a>   \<a href="[https://seaborn.pydata.org/](https://seaborn.pydata.org/)">     \<img src="[https://img.shields.io/badge/Seaborn-4C72B0?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Seaborn-4C72B0?style=for-the-badge\&logo=python\&logoColor=white)" alt="Seaborn">   \</a>   \<a href="[https://jupyter.org/](https://jupyter.org/)">     \<img src="[https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge\&logo=jupyter\&logoColor=white)" alt="Jupyter Notebook">   \</a> \</p>
+<p align="left">   \<a href="[https://www.python.org/](https://www.python.org/)">     \<img src="[https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python">   \</a>   \<a href="[https://pandas.pydata.org/](https://pandas.pydata.org/)">     \<img src="[https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white](https://img.shields.io/badge/Pandas-150458?style=for-the-badge\&logo=pandas\&logoColor=white)" alt="Pandas">   \</a>   \<a href="[https://matplotlib.org/](https://matplotlib.org/)">     \<img src="[https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge\&logo=python\&logoColor=white)" alt="Matplotlib">   \</a>   \<a href="[https://seaborn.pydata.org/](https://seaborn.pydata.org/)">     \<img src="[https://img.shields.io/badge/Seaborn-4C72B0?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Seaborn-4C72B0?style=for-the-badge\&logo=python\&logoColor=white)" alt="Seaborn">   \</a>   \<a href="[https://jupyter.org/](https://jupyter.org/)">     \<img src="[https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge\&logo=jupyter\&logoColor=white)" alt="Jupyter Notebook">   \</a> \</p>
 
 | Herramienta      | Utilización                                                  |
 | ---------------- | ------------------------------------------------------------ |
@@ -162,7 +158,7 @@ Entre las visualizaciones contempladas se encuentran:
 La siguiente es una estructura propuesta para organizar los archivos del repositorio. Ajustarla según la organización definitiva del proyecto.
 
 ```text
-ExoSimilarity/
+ExoTierra/
 │
 ├── data/
 │   ├── raw/
@@ -218,7 +214,7 @@ git clone [URL_DEL_REPOSITORIO]
 ### 2. Acceder al directorio
 
 ```bash
-cd ExoSimilarity
+cd ExoTierra
 ```
 
 ### 3. Instalar las dependencias
@@ -294,12 +290,12 @@ En esta sección se presentarán los principales hallazgos obtenidos durante el 
 
 ## 👨‍💻 Autores
 
-Desarrollado por **[Nombre del grupo]**, como parte del proyecto académico de **[Nombre de la asignatura]** en **[Nombre de la institución]**.
+Desarrollado por **Mortal Koders**, como parte del proyecto del modulo de Python de **Curso de Python e Inteligencia Artificial** en **Samsung Innovation Campus**.
 
 ---
 
 \<p align="center">
 &#x20; \<b>🌎 Explorando otros mundos a través de los datos.\</b>
 &#x20; \<br>
-&#x20; \<sub>ExoSimilarity — [Año]\</sub>
+&#x20; \<sub>ExoTierra — [Año]\</sub>
 \</p>
