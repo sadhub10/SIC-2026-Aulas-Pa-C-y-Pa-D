@@ -145,9 +145,6 @@ Tekno-innovación del futuro/
     │   │
     │   └── 02_salarios/
     │       └── salarios_limpieza.ipynb
-    │
-    └── 02_analisis/
-        └── placeholder.md
 ```
 
 
