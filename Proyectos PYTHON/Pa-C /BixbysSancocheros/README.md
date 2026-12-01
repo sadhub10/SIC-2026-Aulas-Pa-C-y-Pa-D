@@ -257,8 +257,6 @@ BixbysSancocheros/
 │   ├── graficas_resultados.py     ← gráficas de la presentación
 │   └── preparar_datos.py          ← limpieza del CSV oficial
 ├── reportes/                      ← gráficas y capturas
-├── presentacion/
-│   └── Aletheia_Analytics_SIC.pptx
 └── extension_antes_despues/       ← comparación 2007 · 2019 · 2025
 ```
 
