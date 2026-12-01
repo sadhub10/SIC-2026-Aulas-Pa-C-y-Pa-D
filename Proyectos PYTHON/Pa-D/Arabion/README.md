@@ -23,15 +23,17 @@ En Panamá, el impacto económico y ambiental del uso del vehículo particular p
   * Visualizar estadísticas del mercado, rankings de eficiencia e histórico de costos entre 2021 y 2026.
   * Permitir la exportación de reportes en formato CSV y el almacenamiento del historial de consultas en JSON.
 
----
 
 ## Relación con la UNESCO
 
-El proyecto **EcoTrace** se alinea con los principios de la **UNESCO** en materia de **Educación para el Desarrollo Sostenible (EDS)** y acción frente al cambio climático:
-* **Acceso abierto a la información y alfabetización ambiental:** Democratiza el acceso a datos técnicos sobre consumo energético y huella de carbono, permitiendo que los ciudadanos tomen decisiones informadas y sostenibles en su movilidad diaria.
-* **Contribución a los Objetivos de Desarrollo Sostenible (ODS):** Apoya directamente el **ODS 11** (Ciudades y comunidades sostenibles), el **ODS 12** (Producción y consumo responsables) y el **ODS 13** (Acción por el clima) mediante el análisis de datos locales.
+De acuerdo con los principios establecidos en la Constitución de la UNESCO (Artículo I - Propósitos y funciones), el proyecto **EcoTrace** se alinea con los siguientes **Valores de la UNESCO**:
 
----
+* **Paz y seguridad:** Fomenta el bienestar colectivo y la estabilidad social mediante el uso responsable de los recursos energéticos y la mitigación del impacto ambiental en las comunidades.
+* **Derechos humanos y libertades fundamentales:** Promueve el derecho ciudadano al acceso libre y transparente a información ambiental y económica clave para tomar decisiones informadas sobre su movilidad diaria.
+* **Igualdad y no discriminación:** Democratiza el acceso a herramientas de análisis técnico, permitiendo que cualquier conductor o comprador en Panamá evalúe el costo real y las emisiones de su vehículo en igualdad de condiciones, sin requerir conocimientos especializados.
+* **Diversidad cultural y diálogo:** Impulsa una conversación abierta y basada en datos reales sobre los hábitos de transporte en Panamá, adaptándose a las distintas necesidades de movilidad de cada usuario.
+* **Sostenibilidad y ética global:** Promueve la conciencia ecológica y la responsabilidad individual frente al cambio climático al visibilizar de forma clara las emisiones de CO₂ generadas por cada desplazamiento diario.
+
 
 ## Resultado del proyecto
 
