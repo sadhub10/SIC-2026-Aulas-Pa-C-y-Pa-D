@@ -78,8 +78,8 @@ Los resultados corresponden a la población encuestada y no implican causalidad 
 
 **Ctrl+Z Crew**
 
-| Integrante | Rol |
-|---|---|
+| Integrantes 
+|---
 | Miguel Rojas 
 | Laura Orellana
 | Ashley Harewood
