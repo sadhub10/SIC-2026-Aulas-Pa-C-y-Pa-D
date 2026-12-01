@@ -29,9 +29,8 @@ Samsung Innovation Campus 2026 · Proyecto Final del Módulo Python · Aula **Pa
 8. [Resultados](#-resultados-región-del-maule-2025)
 9. [Propuesta de solución](#-propuesta-de-solución)
 10. [Valor UNESCO](#-valor-unesco)
-11. [Extensión: antes y después de la tecnología](#-extensión-antes-y-después-de-la-tecnología)
-12. [Estructura del proyecto](#-estructura-del-proyecto)
-13. [Fuentes](#-fuentes)
+11. [Estructura del proyecto](#-estructura-del-proyecto)
+12. [Fuentes](#-fuentes)
 
 ---
 
@@ -224,21 +223,6 @@ Detectamos a tiempo a quien está en riesgo, **sin importar su escuela, su zona 
 
 ---
 
-## 🕰️ Extensión: antes y después de la tecnología
-
-Por sugerencia de la profesora, en la carpeta [`extension_antes_despues/`](extension_antes_despues/) se comparan tres años de la misma región:
-
-| | 2007 · Antes | 2019 · Después | 2025 · Hoy |
-|---|---|---|---|
-| Reprobación | 5.9 % | 2.7 % | 1.8 % |
-| Inasistencia crónica (menos de 90 %) | 15.2 % | 22.0 % | 27.4 % |
-
-La reprobación **bajó**, pero la inasistencia crónica **casi se duplicó**. Estos datos no miden el uso de tecnología: muestran qué cambió entre épocas, no prueban la causa.
-
-![Antes y después](extension_antes_despues/reportes/app_comparacion.png)
-
----
-
 ## 🗂️ Estructura del proyecto
 
 ```
@@ -256,8 +240,7 @@ BixbysSancocheros/
 │   ├── graficas.py                ← gráficas del menú
 │   ├── graficas_resultados.py     ← gráficas de la presentación
 │   └── preparar_datos.py          ← limpieza del CSV oficial
-├── reportes/                      ← gráficas y capturas
-└── extension_antes_despues/       ← comparación 2007 · 2019 · 2025
+└── reportes/                      ← gráficas y capturas
 ```
 
 ---
