@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Python Data System</strong><br>
-  Proyecto académico del equipo <strong>Jojo Sevilla</strong>.
+  Proyecto académico del equipo <strong>JOJO CEVIA</strong>.
 </p>
 
 <p align="center">
@@ -43,7 +43,7 @@
 
 ## Equipo
 
-**Equipo Jojo Sevilla**
+**Equipo JOJO CEVIA**
 
 * Victor Montes (apellido 2 pendiente): líder del equipo
 * Jim Santos
