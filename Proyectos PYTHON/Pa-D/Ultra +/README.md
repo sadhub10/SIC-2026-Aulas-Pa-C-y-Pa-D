@@ -11,6 +11,10 @@
 Proyecto_IA_2030/
 │
 ├── Recursos
+      ├── Habilidades protectoras.png
+      ├── Ranking de resiliencia.png
+      ├── salario promedio vs riesgo de IA.png
+      ├── Sectores claves.png
 ├── AI_Impact_on_Jobs_2030.csv
 ├── Analisis_IA_2030.ipynb
 │
