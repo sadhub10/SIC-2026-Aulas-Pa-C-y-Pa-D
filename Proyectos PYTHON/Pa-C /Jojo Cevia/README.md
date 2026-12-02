@@ -2,7 +2,7 @@
   <img src="assets/Logo.png" alt="Logotipo de GUMMY ERP" width="260">
 </p>
 
-<h1 align="center">GUMMY ERP: gestión y análisis de datos para pequeños negocios (2026)</h1>
+<h1 align="center">GUMMY ERP: Gestión y Análisis de Datos Para Pequeños Negocios (2026)</h1>
 
 <p align="center">
   <strong>Python Data System</strong><br>
@@ -45,13 +45,11 @@
 
 **Equipo Jojo Sevilla**
 
-* Víctor Montes (apellido 2 pendiente): líder del equipo
-* Jim (apellidos pendientes)
+* Victor Montes (apellido 2 pendiente): líder del equipo
+* Jim Santos
 * Jorge Rodas
-* Celinet (apellidos pendientes)
-* Aaron (apellidos pendientes)
-
-> Los apellidos que faltan y el rol de cada integrante se completan más adelante.
+* Celineth Rodríguez
+* Aarón Cigarruista
 
 ---
 
