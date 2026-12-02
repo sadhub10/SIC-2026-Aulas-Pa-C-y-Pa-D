@@ -5,7 +5,18 @@
 **Salón:** PA-D
 
 ---
+## Estructura del Proyecto
 
+```plaintext
+Proyecto_IA_2030/
+│
+├── Recursos
+├── AI_Impact_on_Jobs_2030.csv
+├── Analisis_IA_2030.ipynb
+│
+└── README.md
+```
+---
 ## Descripción del Proyecto
 
 Este proyecto realiza un análisis exploratorio y estratégico sobre el impacto que tendrá la Inteligencia Artificial (IA) en el mercado laboral hacia el año 2030.
@@ -188,15 +199,3 @@ Asimismo, se evidencia que el desarrollo continuo de competencias relacionadas c
 La capacitación continua y el aprendizaje permanente se perfilan como factores fundamentales para enfrentar los cambios del mercado laboral durante los próximos años.
 
 ---
-
-## Estructura del Proyecto
-
-```plaintext
-Proyecto_IA_2030/
-│
-├── AI_Impact_on_Jobs_2030.csv
-├── Analisis_IA_2030.ipynb
-│
-└── README.md
-```
-
