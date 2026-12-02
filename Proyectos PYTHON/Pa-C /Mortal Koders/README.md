@@ -49,9 +49,14 @@ A través del procesamiento y análisis de datos, se desarrolla un sistema propi
 
 Identificar y clasificar exoplanetas según su similitud con la Tierra, utilizando técnicas de análisis de datos y un sistema de puntuación basado en la comparación de sus características físicas y ambientales.
 
-### 🔎 Pregunta de investigación
+### 🔎 Preguntas de investigación
 
-**¿Cuáles son los exoplanetas más parecidos a la Tierra según sus características físicas y ambientales?**
+**¿Cuáles son los exoplanetas más parecidos a la Tierra según sus características físicas?**
+**¿Cuántos exoplanetas se encuentran en la zona habitable de sus estrellas?**
+**¿Qué tipos de estrellas tienen más probabilidades de albergar planetas similares a la Tierra?**
+**¿Cuáles son los exoplanetas más parecidos a la Tierra?**
+
+Principalmente se expondra sobre el desarollo de la primera pregunta al ser la principal del README.md. El proceso y el desarollo de las demas preguntas siguen los mismos procedimientos.
 
 ### 📋 Objetivos específicos
 
@@ -158,42 +163,37 @@ Entre las visualizaciones contempladas se encuentran:
 La siguiente es una estructura propuesta para organizar los archivos del repositorio. Ajustarla según la organización definitiva del proyecto.
 
 ```text
-ExoTierra/
+Mortal Koders/
 │
-├── data/
-│   ├── raw/
-│   │   └── exoplanetas.csv
-│   │
-│   └── processed/
-│       └── resultados_similitud_exoplanetas.csv
+├── Datos/
+│   ├── Exoplanetas_completo.txt
+│   ├── Dataset_Exoplanetas.csv
+│   └── exoplanetas_filtrado_pregunta1.csv
 │
 ├── notebooks/
+│   ├── ExoTierra - pregunta1.ipynb
+│   ├── ExoTierra - pregunta2.ipynb
+│   ├── 01_limpieza_exoplanetas.ipynb
+│   ├── 02_analisis_estrellas_tierra.ipynb
 │   └── analisis_exoplanetas.ipynb
 │
 ├── images/
-│   ├── top_10_exoplanetas.png
+│   ├── top 10 planetas similiares.png
 │   ├── distribucion_similitud.png
-│   ├── radio_irradiacion.png
-│   ├── mapa_calor.png
-│   └── ...
-│
-├── reports/
-│   └── [Informe_final.pdf]
-│
-├── README.md
-└── requirements.txt
+│   ├── radio e irradiacion.png
+│   ├── Planetas en zona habitable.png
+│   ├── tipo de sol vs tipo de planetas.jpeg
+│   └── top 10 sistemas con mas planetas.png
+└── README.md
 ```
 
 ### Descripción de carpetas
 
 | Carpeta / Archivo  | Descripción                                                 |
 | ------------------ | ----------------------------------------------------------- |
-| `data/raw/`        | Datos originales descargados de NASA Exoplanet Archive.     |
-| `data/processed/`  | Datos después de aplicar la limpieza y el análisis.         |
+| `Datos`            | Datos en formato .csv usados para este proyecto.            |
 | `notebooks/`       | Cuadernos Jupyter con el código y desarrollo del proyecto.  |
 | `images/`          | Gráficas y recursos visuales generados durante el análisis. |
-| `reports/`         | Informes y documentación final del proyecto.                |
-| `requirements.txt` | Dependencias necesarias para ejecutar el proyecto.          |
 | `README.md`        | Documentación principal del repositorio.                    |
 
 ---
@@ -208,19 +208,19 @@ ExoTierra/
 ### 1. Clonar el repositorio
 
 ```bash
-git clone [URL_DEL_REPOSITORIO]
+git clone https://github.com/sadhub10/SIC-2026-Aulas-Pa-C-y-Pa-D
 ```
 
 ### 2. Acceder al directorio
 
 ```bash
-cd ExoTierra
+cd 'Proyectos PYTHON/Pa-C /Mortal Koders/Datos'
 ```
 
 ### 3. Instalar las dependencias
 
 ```bash
-pip install -r requirements.txt
+pip install pandas matplotlib seabron jupyter
 ```
 
 ### 4. Ejecutar el proyecto
@@ -231,7 +231,7 @@ Abrir el cuaderno de Jupyter:
 jupyter notebook
 ```
 
-Posteriormente, ejecutar el archivo ubicado en `notebooks/analisis_exoplanetas.ipynb`.
+Posteriormente, ejecutar uno de los archivos ubicados en `notebooks/cuaderno.ipynb`.
 
 ---
 
@@ -239,33 +239,11 @@ Posteriormente, ejecutar el archivo ubicado en `notebooks/analisis_exoplanetas.i
 
 En esta sección se presentarán los principales hallazgos obtenidos durante el análisis.
 
-**Cantidad de exoplanetas analizados:** [Completar]
-
-**Exoplaneta con mayor puntuación:** [Completar]
-
-**Mayor puntuación obtenida:** [Completar] %
-
+**Pregunta 1:**
+**Cantidad de exoplanetas únicos analizados:** 6470
+**Exoplaneta con mayor puntuación:** Kepler-22 b
+**Mayor puntuación obtenida:** 89 %
 **Cantidad de variables utilizadas:** 4
-
-### Principales visualizaciones
-
-\<!-- Reemplazar las imágenes por las gráficas definitivas del proyecto -->
-
-**Top 10 exoplanetas más similares**
-
-
-
-**Distribución de las puntuaciones**
-
-
-
-**Radio contra irradiación**
-
-
-
-**Mapa de calor de las puntuaciones**
-
-
 
 ---
 
@@ -284,7 +262,6 @@ En esta sección se presentarán los principales hallazgos obtenidos durante el 
 
 - NASA Exoplanet Archive. *Planetary Systems Table*. [https://exoplanetarchive.ipac.caltech.edu/](https://exoplanetarchive.ipac.caltech.edu/)
 - NASA Exoplanet Archive. [Documentación y descripción de parámetros](https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html).
-- [Agregar otras fuentes bibliográficas utilizadas en la investigación].
 
 ---
 
@@ -297,5 +274,5 @@ Desarrollado por **Mortal Koders**, como parte del proyecto del modulo de Python
 <p align="center">
 &#x20; <b>🌎 Explorando otros mundos a través de los datos.</b>
 &#x20; <br>
-&#x20; <sub>ExoTierra — [Año]</sub>
+&#x20; <sub>ExoTierra — 2026</sub>
 </p>
