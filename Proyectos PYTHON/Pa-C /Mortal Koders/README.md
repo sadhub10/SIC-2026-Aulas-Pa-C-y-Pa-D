@@ -1,6 +1,6 @@
 # 🌎 ExoTierra — Acercamos el Universo a Todos
 
-<p align="center">  <img src="https://img.shields.io/badge/Proyecto-Análisis%20de%20datos-blue?style=for-the-badge" alt="Proyecto de análisis de datos">  <img src="https://img.shields.io/badge/Estado-En%20desarrollo-yellow?style=for-the-badge" alt="En desarrollo"><img src="https://img.shields.io/badge/Área-Astronomía-purple?style=for-the-badge" alt="Astronomía"> </p>
+<p align="center">  <img src="https://img.shields.io/badge/Proyecto-Análisis%20de%20datos-blue?style=for-the-badge" alt="Proyecto de análisis de datos">  <img src="https://img.shields.io/badge/Estado-En%20desarrollo-yellow?style=for-the-badge" alt="En desarrollo">  <img src="https://img.shields.io/badge/Área-Astronomía-purple?style=for-the-badge" alt="Astronomía"> </p>
 
 <p align="center">  <b>Un proyecto de análisis de datos enfocado en identificar y clasificar exoplanetas según su similitud con la Tierra.</b> </p>
 
