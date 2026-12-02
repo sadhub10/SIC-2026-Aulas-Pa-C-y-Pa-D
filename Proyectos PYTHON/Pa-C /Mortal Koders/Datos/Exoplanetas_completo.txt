@@ -1,0 +1,4 @@
+Para el dataset completo se tiene que ir a la direccion:
+https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&config=PS
+
+Esto es debido a que el archivo original se excede del limite de 25 MB por archivo en GitHub al subirlo por navegador web.
