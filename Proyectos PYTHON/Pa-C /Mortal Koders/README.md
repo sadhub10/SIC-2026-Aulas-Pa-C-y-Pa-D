@@ -1,6 +1,6 @@
 # 🌎 ExoTierra — Acercamos el Universo a Todos
 
-<p align="center">  <img src="[https://img.shields.io/badge/Proyecto-Análisis%20de%20datos-blue?style=for-the-badge](https://img.shields.io/badge/Proyecto-Análisis%20de%20datos-blue?style=for-the-badge)" alt="Proyecto de análisis de datos">  <img src="[https://img.shields.io/badge/Estado-En%20desarrollo-yellow?style=for-the-badge](https://img.shields.io/badge/Estado-En%20desarrollo-yellow?style=for-the-badge)" alt="En desarrollo"><img src="[https://img.shields.io/badge/Área-Astronomía-purple?style=for-the-badge](https://img.shields.io/badge/Área-Astronomía-purple?style=for-the-badge)" alt="Astronomía"> </p>
+<p align="center">  <img src="https://img.shields.io/badge/Proyecto-Análisis%20de%20datos-blue?style=for-the-badge" alt="Proyecto de análisis de datos">  <img src="https://img.shields.io/badge/Estado-En%20desarrollo-yellow?style=for-the-badge" alt="En desarrollo"><img src="https://img.shields.io/badge/Área-Astronomía-purple?style=for-the-badge" alt="Astronomía"> </p>
 
 <p align="center">  <b>Un proyecto de análisis de datos enfocado en identificar y clasificar exoplanetas según su similitud con la Tierra.</b> </p>
 
@@ -25,7 +25,14 @@
 
 ## 🛠️ Herramientas y tecnologías
 
-<p align="left">   <a href="[https://www.python.org/](https://www.python.org/)">     <img src="[https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python">   </a>   <a href="[https://pandas.pydata.org/](https://pandas.pydata.org/)">     <img src="[https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white](https://img.shields.io/badge/Pandas-150458?style=for-the-badge\&logo=pandas\&logoColor=white)" alt="Pandas">   </a>   <a href="[https://matplotlib.org/](https://matplotlib.org/)">     <img src="[https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge\&logo=python\&logoColor=white)" alt="Matplotlib">   </a>   <a href="[https://seaborn.pydata.org/](https://seaborn.pydata.org/)">     <img src="[https://img.shields.io/badge/Seaborn-4C72B0?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Seaborn-4C72B0?style=for-the-badge\&logo=python\&logoColor=white)" alt="Seaborn">   </a>   <a href="[https://jupyter.org/](https://jupyter.org/)">     <img src="[https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge\&logo=jupyter\&logoColor=white)" alt="Jupyter Notebook">   </a> </p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.x-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Pandas-Data%20Analysis-150458?style=flat-square&logo=pandas&logoColor=white" alt="Pandas">
+  <img src="https://img.shields.io/badge/Matplotlib-Visualization-11557C?style=flat-square&logo=python&logoColor=white" alt="Matplotlib">
+  <img src="https://img.shields.io/badge/Seaborn-Statistical%20Visualization-4C72B0?style=flat-square&logo=python&logoColor=white" alt="Seaborn">
+  <img src="https://img.shields.io/badge/Jupyter-Notebook-F37626?style=flat-square&logo=jupyter&logoColor=white" alt="Jupyter Notebook">
+  <img src="https://img.shields.io/badge/Source-NASA%20Exoplanet%20Archive-0B3D91?style=flat-square&logo=nasa&logoColor=white" alt="NASA Exoplanet Archive">
+</p>
 
 | Herramienta      | Utilización                                                  |
 | ---------------- | ------------------------------------------------------------ |
