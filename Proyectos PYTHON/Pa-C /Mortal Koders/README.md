@@ -58,10 +58,10 @@ Identificar y clasificar exoplanetas según su similitud con la Tierra, utilizan
 
 ### 🔎 Preguntas de investigación
 
-**¿Cuáles son los exoplanetas más parecidos a la Tierra según sus características físicas?**
-**¿Cuántos exoplanetas se encuentran en la zona habitable de sus estrellas?**
-**¿Qué tipos de estrellas tienen más probabilidades de albergar planetas similares a la Tierra?**
-**¿Cuáles son los exoplanetas más parecidos a la Tierra?**
+- **¿Cuáles son los exoplanetas más parecidos a la Tierra según sus características físicas?**
+- **¿Cuántos exoplanetas se encuentran en la zona habitable de sus estrellas?**
+- **¿Qué tipos de estrellas tienen más probabilidades de albergar planetas similares a la Tierra?**
+- **¿Cuáles son los exoplanetas más parecidos a la Tierra?**
 
 Principalmente se expondra sobre el desarollo de la primera pregunta al ser la principal del README.md. El proceso y el desarollo de las demas preguntas siguen los mismos procedimientos.
 
